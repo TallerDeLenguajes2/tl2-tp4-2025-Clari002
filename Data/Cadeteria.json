@@ -1,0 +1,58 @@
+{
+  "Nombre": "Cadetería Express",
+  "Telefono": "3814005566",
+  "ListadoCadetes": [
+    {
+      "Id": 1,
+      "Nombre": "Juan Pérez",
+      "Direccion": "Av. Belgrano 123",
+      "Telefono": "3815123456"
+    },
+    {
+      "Id": 2,
+      "Nombre": "María Gómez",
+      "Direccion": "San Martín 456",
+      "Telefono": "3815234567"
+    },
+    {
+      "Id": 3,
+      "Nombre": "Carlos Ruiz",
+      "Direccion": "Av. Mitre 890",
+      "Telefono": "3815345678"
+    }
+  ],
+  "ListadoPedidos": [
+    {
+      "Numero": 1,
+      "Observacion": "Entrega urgente antes de las 13hs",
+      "Cliente": {
+        "Nombre": "Lucía Díaz",
+        "Direccion": "Junín 1050",
+        "Telefono": "3815678901"
+      },
+      "CadeteAsignado": {
+        "Id": 1,
+        "Nombre": "Juan Pérez",
+        "Direccion": "Av. Belgrano 123",
+        "Telefono": "3815123456"
+      },
+      "Estado": "EnCamino"
+    },
+    {
+      "Numero": 2,
+      "Observacion": "Dejar en portería",
+      "Cliente": {
+        "Nombre": "Martín López",
+        "Direccion": "Las Heras 500",
+        "Telefono": "3815765432"
+      },
+      "CadeteAsignado": {
+        "Id": 2,
+        "Nombre": "María Gómez",
+        "Direccion": "San Martín 456",
+        "Telefono": "3815234567"
+      },
+      "Estado": "Pendiente"
+    }
+  ]
+}

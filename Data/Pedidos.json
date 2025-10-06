@@ -1,0 +1,92 @@
+[
+  {
+    "Numero": 1,
+    "Obs": null,
+    "Cliente": {
+      "Numero": 0,
+      "Nombre": "Luc\u00EDa D\u00EDaz",
+      "Direccion": "Jun\u00EDn 1050",
+      "Telefono": "3815678901",
+      "DatosReferenciaDireccion": null
+    },
+    "Estado": "EnCamino",
+    "CadeteAsignado": {
+      "Id": 1,
+      "Nombre": "Juan P\u00E9rez",
+      "Direccion": "Av. Belgrano 123",
+      "Telefono": "3815123456"
+    }
+  },
+  {
+    "Numero": 2,
+    "Obs": null,
+    "Cliente": {
+      "Numero": 0,
+      "Nombre": "Mart\u00EDn L\u00F3pez",
+      "Direccion": "Las Heras 500",
+      "Telefono": "3815765432",
+      "DatosReferenciaDireccion": null
+    },
+    "Estado": "Pendiente",
+    "CadeteAsignado": {
+      "Id": 2,
+      "Nombre": "Mar\u00EDa G\u00F3mez",
+      "Direccion": "San Mart\u00EDn 456",
+      "Telefono": "3815234567"
+    }
+  },
+  {
+    "Numero": 1,
+    "Obs": null,
+    "Cliente": {
+      "Numero": 0,
+      "Nombre": "Luc\u00EDa D\u00EDaz",
+      "Direccion": "Jun\u00EDn 1050",
+      "Telefono": "3815678901",
+      "DatosReferenciaDireccion": null
+    },
+    "Estado": "EnCamino",
+    "CadeteAsignado": {
+      "Id": 1,
+      "Nombre": "Juan P\u00E9rez",
+      "Direccion": "Av. Belgrano 123",
+      "Telefono": "3815123456"
+    }
+  },
+  {
+    "Numero": 2,
+    "Obs": null,
+    "Cliente": {
+      "Numero": 0,
+      "Nombre": "Mart\u00EDn L\u00F3pez",
+      "Direccion": "Las Heras 500",
+      "Telefono": "3815765432",
+      "DatosReferenciaDireccion": null
+    },
+    "Estado": "Pendiente",
+    "CadeteAsignado": {
+      "Id": 2,
+      "Nombre": "Mar\u00EDa G\u00F3mez",
+      "Direccion": "San Mart\u00EDn 456",
+      "Telefono": "3815234567"
+    }
+  },
+  {
+    "Numero": 3,
+    "Obs": "Entregar a mi hermana",
+    "Cliente": {
+      "Numero": 0,
+      "Nombre": "Claribel Diaz",
+      "Direccion": "Las Piedras 1953",
+      "Telefono": "128918201",
+      "DatosReferenciaDireccion": "Porton celeste"
+    },
+    "Estado": "Demorado",
+    "CadeteAsignado": {
+      "Id": 2,
+      "Nombre": "Mar\u00EDa G\u00F3mez",
+      "Direccion": "San Mart\u00EDn 456",
+      "Telefono": "3815234567"
+    }
+  }
+]

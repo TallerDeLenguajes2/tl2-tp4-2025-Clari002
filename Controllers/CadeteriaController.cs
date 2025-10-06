@@ -9,7 +9,65 @@ namespace Cadeteria.Controllers
 
     public class CadeteriaController : ControllerBase
     {
+        private CadeteriaClass cadeteria;
+        private AccesoADatosCadeteria ADCadeteria;
+        private AccesoADatosCadetes ADCadetes;
+        private AccesoADatosPedidos ADPedidos;
+
+        public CadeteriaController()
+        {
+            ADCadeteria = new AccesoADatosCadeteria();
+            ADCadetes = new AccesoADatosCadetes();
+            ADPedidos = new AccesoADatosPedidos();
+
+            cadeteria = ADCadeteria.Obtener();
+            cadeteria.AgregarListaCadetes(ADCadetes.Obtener());
+            cadeteria.AgregarListaPedidos(ADPedidos.Obtener());
+
+        }
+        /// <summary>
+        /// Obtiene el listado de Cadeteria
+        /// </summary>
+        /// <returns>200 ok - Listado completo de cadeteria</returns>
+        [HttpGet("cadeteria")]
+        public IActionResult GetCadeteria()
+        {
+            var cadeteria = ADCadeteria.Obtener();
+            return Ok(cadeteria);
+        }
+
+        /// <summary>
+        /// Obtiene el listado de cadetes
+        /// </summary>
+        /// <returns>200 Ok - listado completo de cadetes</returns>
+        [HttpGet("cadetes")]
+        public IActionResult GetCadetes()
+        {
+            var cadetes = ADCadetes.Obtener();
+            return Ok(cadetes);
+        }
+        /// <summary>
+        /// Obtiene el listado de todos los pedidos
+        /// </summary>
+        /// <returns>200 Ok - Listado completo de pedidos</returns>
+        [HttpGet("pedidos")]
+        public IActionResult GetPedidos()
+        {
+            var pedidos = ADPedidos.Obtener();
+            return Ok(pedidos);
+        }
+
+        [HttpPost("DarAltaPedido")]
+        public ActionResult<string> DarAltaPedido(Pedido nuevoPedido)
+        {
+            cadeteria.DarAltaPedido(nuevoPedido);
+            ADPedidos.Guardar(cadeteria.ListadoPedidos);
+              return Created($"/api/cadeteria/pedidos/{nuevoPedido.Numero}", nuevoPedido);
+        }
+
+
         
+        /*
         [HttpGet("pedidos")]
         public IActionResult GetPedidos()
         {
@@ -101,7 +159,7 @@ namespace Cadeteria.Controllers
             pedido.CadeteAsignado = cadete;
             return Ok($"Pedido {idPedido} reasignado a {cadete.Nombre}");
         }
-
+*/
     }
     
 }
