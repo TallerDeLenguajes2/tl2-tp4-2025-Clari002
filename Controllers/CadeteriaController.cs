@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
-using Cadeteria.Data;
 using Cadeteria;
+using Cadeteria.Data;
+using Cadeteria.Models;//agregado
 
 namespace Cadeteria.Controllers
 {
@@ -57,17 +58,56 @@ namespace Cadeteria.Controllers
             return Ok(pedidos);
         }
 
+        /// <summary>
+        /// Agregar un pedido y asignar a un cadete
+        /// </summary>
+        /// <param name="nuevoPedido"></param>
+        /// <returns></returns>
+        /*Asi estaba antes
         [HttpPost("DarAltaPedido")]
         public ActionResult<string> DarAltaPedido(Pedido nuevoPedido)
         {
             cadeteria.DarAltaPedido(nuevoPedido);
             ADPedidos.Guardar(cadeteria.ListadoPedidos);
               return Created($"/api/cadeteria/pedidos/{nuevoPedido.Numero}", nuevoPedido);
+        }*/
+        //nueva forma
+        [HttpPost("DarAltaPedido")]
+        public ActionResult<string> DarAltaPedido([FromQuery] PedidoAlta dato)
+        {
+            var pedidos = ADPedidos.Obtener();
+            var nuevoPedido = new Pedido
+            {
+                Numero = pedidos.Count > 0 ? pedidos.Max(p => p.Numero) + 1 : 1,
+                Obs = dato.Obs,
+                Cliente = new Cliente
+                {
+                    Nombre = dato.NombreCliente,
+                    Direccion = dato.DireccionCliente,
+                    Telefono = dato.TelefonoCliente,
+                    DatosReferenciaDireccion = dato.DatosReferenciaDireccion
+                },
+                Estado = dato.Estado,
+                CadeteAsignado = new Cadete
+                {
+                    Id = dato.IdCadeteAsignado,
+                    Nombre = dato.NombreCadete,
+                    Direccion = dato.DireccionCadete,
+                    Telefono = dato.TelefonoCadete
+                }
+            };
+            pedidos.Add(nuevoPedido); //agrego el pedido a la lista
+            ADPedidos.Guardar(pedidos);
+            return Created($"/api/cadeteria/pedidos/{nuevoPedido.Numero}", $"Pedido {nuevoPedido.Numero} creado");
         }
 
 
         
-        /*
+       
+    }
+    
+}
+ /*
         [HttpGet("pedidos")]
         public IActionResult GetPedidos()
         {
@@ -160,6 +200,3 @@ namespace Cadeteria.Controllers
             return Ok($"Pedido {idPedido} reasignado a {cadete.Nombre}");
         }
 */
-    }
-    
-}

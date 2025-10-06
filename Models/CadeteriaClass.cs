@@ -28,8 +28,8 @@ namespace Cadeteria
 
         public string AsignarCadeteAPedido(int idCadete, int numeroPedido)
         {
-            Pedido pedido = ListadoPedidos.Find(p => p.Numero == numeroPedido);
-            Cadete cadete = ListadoCadetes.Find(c => c.Id == idCadete);
+            Pedido? pedido = ListadoPedidos.Find(p => p.Numero == numeroPedido);
+            Cadete ?cadete = ListadoCadetes.Find(c => c.Id == idCadete);
 
             if (pedido != null && cadete != null)
             {
@@ -45,8 +45,8 @@ namespace Cadeteria
 
         public double JornalACobrar(int idCadete)
         {
-            Cadete cadete = ListadoCadetes.Find(c => c.Id == idCadete);
-            if (cadete == null)
+            Cadete? cadete = ListadoCadetes.Find(c => c.Id == idCadete);
+            if (cadete is null)
             {
                 return 0;
             }

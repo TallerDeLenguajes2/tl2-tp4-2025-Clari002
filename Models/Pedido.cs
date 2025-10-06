@@ -10,6 +10,11 @@ namespace Cadeteria
         public string Estado { get; set; }
         public Cadete CadeteAsignado { get; set; }
 
+        public Pedido()
+        {
+            
+        }
+
         public Pedido(int numero, string obs, Cliente cliente, string estado)
         {
             Numero = numero;

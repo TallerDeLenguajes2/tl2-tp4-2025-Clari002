@@ -9,6 +9,11 @@ namespace Cadeteria
         public string Direccion { get; set; }
         public string Telefono { get; set; }
         public string DatosReferenciaDireccion { get; set; }
+
+        public Cliente()
+        {
+            
+        }
         public Cliente(int numero, string nombre, string direccion, string telefono, string datosReferenciaDireccion)
         {
             Numero = numero;
